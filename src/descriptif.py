@@ -12,6 +12,7 @@ from src.config import START, SYMBOLS, SYMBOLS_DESCRIPTIF
 from src.panel_binance import PANEL_FILE
 from src.panel_bybit import PANEL_FUSION_FILE
 from src.stockage import lire_donnees
+from src.traduction import afficher
 
 COULEURS = {"BTCUSDT": "#2a78d6", "ETHUSDT": "#eb6834", "SOLUSDT": "#1baf7a", "BNBUSDT": "#e0b400",
             "DOGEUSDT": "#a0522d", "LTCUSDT": "#7f7f7f", "XRPUSDT": "#17becf", "DOTUSDT": "#d6338a",
@@ -140,8 +141,7 @@ def graphique_qqplot(panel: pd.DataFrame, variables: dict) -> None:
         ax.set_ylabel(f"Quantiles des {nom} (en écarts-types)")
         ax.set_title(f"QQ-plot des {nom}")
     axes[0].legend()
-    fig.tight_layout()
-    plt.show()
+    afficher(fig)
 
 
 def positionnement(panel: pd.DataFrame) -> pd.DataFrame:
@@ -220,8 +220,7 @@ def graphique_series(panel: pd.DataFrame, variables: pd.DataFrame) -> None:
     axes[3].axhline(1, color="black", linestyle="--", linewidth=1)
     axes[4].axhline(1, color="black", linestyle="--", linewidth=1)
     axes[0].legend(loc="lower right")
-    fig.tight_layout()
-    plt.show()
+    afficher(fig)
 
 
 def graphique_correlations(variables: pd.DataFrame) -> None:
@@ -243,7 +242,7 @@ def graphique_correlations(variables: pd.DataFrame) -> None:
         ax.set_title(symbole)
 
     fig.colorbar(image, ax=axes, shrink=0.7, label="Corrélation de Spearman")
-    plt.show()
+    afficher(fig, ajuster=False)  # mise en page « constrained »
 
 
 def correlations_rendement_passe(panel: pd.DataFrame, variables: pd.DataFrame) -> pd.DataFrame:
@@ -351,8 +350,7 @@ def graphique_episodes_par_annee(episodes_cible: pd.DataFrame) -> None:
                  "(2026 : jusqu'en septembre)")
     ax.grid(axis="y", alpha=0.3)
     ax.legend(ncols=2, fontsize=9, bbox_to_anchor=(1.01, 1), loc="upper left")
-    fig.tight_layout()
-    plt.show()
+    afficher(fig)
 
 
 def entonnoir(panel_cible: pd.DataFrame) -> pd.DataFrame:
@@ -391,7 +389,7 @@ def graphique_entonnoir(nombres: pd.DataFrame) -> None:
                  "(nombre d'heures au-dessus des barres)")
     ax.grid(axis="y", alpha=0.3)
     ax.legend()
-    plt.show()
+    afficher(fig, ajuster=False)
 
 
 def simultaneite(panel_cible: pd.DataFrame) -> pd.DataFrame:
@@ -480,8 +478,7 @@ def graphique_exemples(panel_cible: pd.DataFrame, exemples: list[tuple[str, str]
         axes[-1, colonne].tick_params(axis="x", rotation=30)
 
     fig.suptitle("Deux squeezes de janvier 2023 : début de l'épisode (tirets rouges) et pic (tirets noirs)")
-    fig.tight_layout()
-    plt.show()
+    afficher(fig)
 
 
 # Étape 4 : positionnement et squeezes, première réponse à H1/H2
@@ -599,8 +596,7 @@ def graphique_rendement_par_decile(rendements: pd.DataFrame, nom_variable: str) 
         ax.set_ylabel("Rendement à 24 h (%)")
     fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="upper center", ncols=3, bbox_to_anchor=(0.5, 0.96))
     fig.suptitle(f"Rendement des 24 h suivantes selon {nom_variable}")
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
-    plt.show()
+    afficher(fig, rect=(0, 0, 1, 0.93))
 
 
 def charger_fusion(avec_chauffe: bool = False) -> pd.DataFrame:
@@ -760,8 +756,7 @@ def graphique_etude_evenement(profils: pd.DataFrame, bandes: dict) -> None:
     fig.suptitle("Moyenne des variables autour du pic "
                  "(tirets : pic ; pour les heures ordinaires, une heure au hasard)\n"
                  "Zones colorées : intervalle de confiance à 95 % (bootstrap par semaines)")
-    fig.tight_layout()
-    plt.show()
+    afficher(fig)
 
 
 def part_episodes_par_decile(panel_variables: pd.DataFrame, episodes_cible: pd.DataFrame, noms: dict) -> pd.DataFrame:
@@ -799,8 +794,7 @@ def graphique_part_episodes(parts: pd.DataFrame) -> None:
         ax.set_ylabel("Part (%)")
     axes[0, 0].legend(fontsize=8)
     fig.suptitle("Dans quel décile tombe la première heure de chaque épisode ? (10 cryptos ensemble)")
-    fig.tight_layout()
-    plt.show()
+    afficher(fig)
 
 
 def croisement_funding_oi(panel_variables: pd.DataFrame) -> pd.DataFrame:
@@ -971,8 +965,7 @@ def graphique_effet_des_signaux(effets: pd.DataFrame) -> None:
                  "Points : rapport des taux ; traits : intervalle de confiance à 95 % ; tirets : aucun effet")
     ax.grid(axis="y", alpha=0.3)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncols=4, frameon=False)
-    fig.tight_layout()
-    plt.show()
+    afficher(fig)
 
 
 def classe_fng(fng: pd.Series) -> pd.Series:
@@ -1008,8 +1001,7 @@ def graphique_fng(tableau: pd.DataFrame) -> None:
     ax.set_title("Les squeezes se concentrent-ils dans les phases de peur ? (10 cryptos, indice de la veille)")
     ax.grid(axis="y", alpha=0.3)
     ax.legend(loc="upper right", markerscale=0.4)
-    fig.tight_layout()
-    plt.show()
+    afficher(fig)
 
 
 def correlations_fng(panel_variables: pd.DataFrame) -> pd.Series:
@@ -1088,5 +1080,4 @@ def graphique_binance_bybit(cible_binance: pd.DataFrame, episodes_binance: pd.Da
     axes[0].legend()
     fig.suptitle("Le même mécanisme sur Binance et sur Bybit ? "
                  "Squeezes définis par C1 + C2, chaque plateforme avec ses données")
-    fig.tight_layout()
-    plt.show()
+    afficher(fig)
