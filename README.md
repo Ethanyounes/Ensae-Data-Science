@@ -1,8 +1,10 @@
+[English](README_en.md) | **Français**
+
 # Le positionnement des traders annonce-t-il les short squeezes ?
 
 Projet de Python pour la data science, ENSAE 2A, 2026 : Emmanuelle Chocron, Maxime Duvivier, Ethan Younes.
 
-Le rapport complet, avec le code, les graphiques et leur commentaire, est le notebook [`rapport.ipynb`](rapport.ipynb).
+Le rapport complet, avec le code, les graphiques et leur commentaire, est le notebook [`rapport.ipynb`](rapport.ipynb) (version anglaise : [`report_en.ipynb`](report_en.ipynb)).
 
 ## Question
 
@@ -102,6 +104,7 @@ Le dossier des données se change avec la variable d'environnement `DATA_DIR`. P
 
 ```
 rapport.ipynb            le rapport : récit, résultats et graphiques
+report_en.ipynb          le même rapport en anglais
 src/
   config.py              chemins, cryptos, période, adresses
   collecte_binance.py    archives Binance : téléchargement, somme de contrôle, parquet
@@ -113,6 +116,7 @@ src/
   stockage.py            envoi sur le S3 et lecture publique
   cible.py               conditions C1, C2, C3 et squeeze
   descriptif.py          statistiques et graphiques du rapport
+  traduction.py          libellés anglais des tableaux et graphiques de report_en.ipynb
 scripts/                 choix des cryptos, téléchargements, construction des panels, envoi sur le S3
 data/                    non versionné
   raw/                   fichiers téléchargés, jamais modifiés
